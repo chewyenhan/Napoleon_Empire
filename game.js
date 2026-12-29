@@ -233,7 +233,8 @@ async function sendChat() {
             })
         });
         const data = await res.json();
-        const reply = data.candidates[0].content.parts[0].text;
+        // AI 的回答有时分成几段送来，要全部接起来，否则话会断掉，判决标记也读不到
+        const reply = data.candidates[0].content.parts.map(p => p.text || '').join('');
         document.getElementById('ai-thinking').remove();
         
         const roleName = g.currentRoleName || "对方";
